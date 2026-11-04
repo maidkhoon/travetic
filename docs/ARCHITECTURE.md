@@ -1,82 +1,68 @@
-# Travetic Technical Architecture
+# Travetic Technical Architecture (v2.0)
+## Two-Sided Marketplace & AI-Powered Operating System
 
-## 1. System Overview
+## 1. System Topology
 
-Travetic is designed as a **Modular Monolith** using the Next.js App Router, TypeScript, and Supabase PostgreSQL. This maximizes developer velocity, simplifies transactional consistency, and ensures that all tenant-boundary checks and authorization rules are strictly enforced in one coherent application layer.
+Travetic is engineered as a **Modular Monolith** using Next.js 15 App Router, TypeScript, PostgreSQL (Supabase), and pgvector. It serves two interconnected audiences through dedicated experiences backed by a unified database.
 
 ```text
-                                 TRAVETIC.COM
-                                       |
-                                       v
-                              NEXT.JS 15 (APP ROUTER)
-                                       |
-                  +--------------------+--------------------+
-                  |                                         |
-                  v                                         v
-            PUBLIC MARKETING                            AGENCY APP
-         (SEO, Pricing, Onboarding)              (Multi-Tenant B2B Workspace)
-                  |                                         |
-                  +--------------------+--------------------+
-                                       |
-                                       v
-                               SERVER DOMAIN LAYER
-        (Authorization, Organization Context, Decimal Costing, Event Audit)
-                                       |
-          +---------------+------------+------------+---------------+
-          |               |                         |               |
-          v               v                         v               v
-     CRM SERVICE     FINANCE SERVICE            AI SERVICE      SUPPLIER SERVICE
-     (Leads/Tasks)   (Invoices/Payments)        (RAG & Prompts) (Rates/Vendors)
-          |               |                         |               |
-          +---------------+------------+------------+---------------+
-                                       |
-                                       v
-                           SUPABASE / POSTGRESQL 16
-                                       |
-                      +----------------+----------------+
-                      |                                 |
-                      v                                 v
-          RELATIONAL DATA & RLS               PGVECTOR EMBEDDINGS
-       (Tenant Isolation on org_id)       (Himachal Travel Knowledge)
+                                  TRAVETIC.COM
+                                        │
+        ┌───────────────────────────────┴───────────────────────────────┐
+        ▼                                                               ▼
+ TRAVETIC EXPLORE (B2C)                                      TRAVETIC PARTNER (B2B)
+ ──────────────────────                                      ──────────────────────
+ • /explore (Marketplace)                                    • /partners (Agency Landing)
+ • /plan (Trip Enquiry & AI)                                 • /dashboard (Agency OS)
+ • /agencies (Verified Directory)                            • /crm (Marketplace Leads)
+ • /my-trip/[id] (Quote Comparison)                          • /costing (Quotation & Bidding)
+        │                                                               │
+        └───────────────────────────────┬───────────────────────────────┘
+                                        │
+                                        ▼
+                           TRAVETIC INTELLIGENCE (AI)
+                           ──────────────────────────
+                           • LLM Adapter (NVIDIA / Gemini)
+                           • Himachal Mountain Rules Engine
+                           • Multi-Agency Matching Algorithm
+                           • Lead Intent Qualification
+                                        │
+                                        ▼
+                              SERVER DOMAIN LAYER
+                           ──────────────────────────
+                           • Lead Distribution Service
+                           • Decimal Costing Engine
+                           • Quotation Snapshot Service
+                           • RLS Security & Tenant Guard
+                                        │
+                                        ▼
+                             POSTGRESQL 15 (SUPABASE)
+                           ──────────────────────────
+                           • Multi-Tenant Tables (RLS)
+                           • Marketplace Enquiries & Bids
+                           • Curated Himachal Knowledge Base
+                           • pgvector Semantic Embeddings
 ```
 
 ---
 
-## 2. Tenancy & Isolation Model
+## 2. Marketplace Matching & Lead Distribution Engine
 
-### Row-Level Security (RLS)
-Every tenant-owned table in PostgreSQL includes an `organization_id` foreign key referencing `public.organizations(id)`. 
-
-Access control is enforced at the database level:
-- Queries automatically inspect the executing user's authenticated `auth.uid()`.
-- Users must have an active record in `public.memberships` for that `organization_id`.
-- Role checks (`owner`, `admin`, `sales`, `operations`, `accountant`) restrict operational domains (e.g. sales users cannot modify billing or agency subscription settings).
-
-### Server Security Boundary
-1. **Never Send Service Keys to Client**: Browser clients receive only public anon keys with standard user sessions. All elevated or cross-tenant tasks (like super-admin analytics or system webhooks) run through Next.js server Route Handlers using authenticated server clients.
-2. **AI Provider Credentials**: Kept strictly server-side; calls to AI models are mediated by domain services that meter token usage and audit AI requests.
-
----
-
-## 3. Decimal-Safe Arithmetic
-
-Standard IEEE-754 floating-point operations in JavaScript (`0.1 + 0.2 = 0.30000000000000004`) lead to balance inaccuracies in financial systems. Travetic enforces decimal-safe calculations:
-- Database: `NUMERIC(12, 2)` or integer cents/paise for all financial values.
-- Shared package: `Decimal` arithmetic utilities (`@travetic/shared`) for calculating:
-  - Component totals
-  - Markups and margins
-  - GST / tax splits
-  - Balance dues and refunds
+When a traveller submits an enquiry on `/plan`:
+1. **Validation & Intent Scoring**:
+   - Phone verification (OTP or sanitization).
+   - Intent assessment (budget vs duration feasibility check).
+2. **Agency Matchmaker**:
+   - Filter verified agencies whose operational circuit matches the destination (e.g. *Manali, Spiti, Karsog*).
+   - Match vehicle fleet requirement (e.g., 4x4 needed for Spiti Valley in early May).
+   - Limit distribution to **maximum 3 verified agencies** to prevent customer spam while giving the traveller choice.
+3. **Quotation & Bidding**:
+   - Matched agencies receive real-time notifications in their **Marketplace Leads Feed**.
+   - Agencies submit customized quotations using Travetic's decimal-safe costing calculator.
+   - The traveller compares all 3 quotes on their private portal (`/my-trip/[id]`).
 
 ---
 
-## 4. Hybrid AI Architecture
-
-1. **Provider Abstraction**: Decouples business logic from specific models (Gemini, Claude, GPT).
-2. **Knowledge Base (Himachal Regional Focus)**: Curated documents covering circuits like:
-   - *Shimla - Karsog - Mandi*
-   - *Kullu - Manali - Solang - Rohtang - Sissu - Atal Tunnel*
-   - *Dharamshala - McLeod Ganj - Bir Billing - Dalhousie*
-   - *Spiti Valley (Kaza, Tabo, Kibber, Chandratal)*
-3. **Retrieval-Augmented Generation (RAG)**: Integrates curated destination facts + the agency's specific negotiated supplier rates into prompts.
-4. **Structured JSON Validation**: All AI responses are validated against strict Zod schemas before being saved as editable drafts.
+## 3. Customer Privacy & Lead Protection Boundary
+- **Anti-Spam Invariant**: A traveller's direct phone number and email are NOT blasted publicly. Only matched agencies that accept the lead and submit a quote can communicate regarding the specific trip.
+- **Agency Data Isolation**: An agency cannot view the detailed costing, supplier contracts, or internal markups of competing agencies. Each quote is an isolated snapshot.

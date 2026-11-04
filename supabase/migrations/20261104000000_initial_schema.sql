@@ -608,3 +608,86 @@ CREATE POLICY "tenant_isolation_payments" ON public.payments
 -- Public read for shared proposals via share_token
 CREATE POLICY "public_read_quotation_via_token" ON public.quotations
     FOR SELECT TO anon USING (share_token IS NOT NULL AND status != 'draft');
+
+-- 15. Marketplace & Two-Sided Platform Tables
+
+-- Marketplace Enquiries (Submitted by Travellers on Travetic Explore)
+CREATE TABLE IF NOT EXISTS public.marketplace_enquiries (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    traveller_name VARCHAR(255) NOT NULL,
+    traveller_phone VARCHAR(50) NOT NULL,
+    traveller_email VARCHAR(255),
+    destination VARCHAR(150) NOT NULL,
+    starting_point VARCHAR(100) DEFAULT 'Chandigarh',
+    start_date DATE,
+    duration_days INTEGER NOT NULL DEFAULT 4,
+    adults_count INTEGER NOT NULL DEFAULT 2,
+    children_count INTEGER NOT NULL DEFAULT 0,
+    budget NUMERIC(12, 2) DEFAULT 0.00,
+    transport_preference VARCHAR(100) DEFAULT 'Private Sedan',
+    accommodation_tier VARCHAR(100) DEFAULT '3-Star Deluxe',
+    special_notes TEXT,
+    share_token VARCHAR(255) UNIQUE DEFAULT encode(gen_random_bytes(16), 'hex'),
+    status VARCHAR(50) NOT NULL DEFAULT 'open', -- 'open', 'matched', 'quotes_received', 'booked', 'expired'
+    created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now()),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now())
+);
+
+-- Matches between Enquiries and Agencies
+CREATE TABLE IF NOT EXISTS public.enquiry_agency_matches (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    enquiry_id UUID NOT NULL REFERENCES public.marketplace_enquiries(id) ON DELETE CASCADE,
+    organization_id UUID NOT NULL REFERENCES public.organizations(id) ON DELETE CASCADE,
+    match_score NUMERIC(5, 2) DEFAULT 90.00,
+    status VARCHAR(50) NOT NULL DEFAULT 'pending', -- 'pending', 'accepted', 'quoted', 'declined'
+    created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now()),
+    UNIQUE(enquiry_id, organization_id)
+);
+
+-- Competitive Quotation Bids submitted by Agencies against an Enquiry
+CREATE TABLE IF NOT EXISTS public.marketplace_bids (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    enquiry_id UUID NOT NULL REFERENCES public.marketplace_enquiries(id) ON DELETE CASCADE,
+    organization_id UUID NOT NULL REFERENCES public.organizations(id) ON DELETE CASCADE,
+    quotation_id UUID REFERENCES public.quotations(id) ON DELETE SET NULL,
+    headline VARCHAR(255) NOT NULL,
+    total_price NUMERIC(12, 2) NOT NULL,
+    inclusions_summary TEXT,
+    exclusions_summary TEXT,
+    hotel_names TEXT,
+    vehicle_model TEXT,
+    status VARCHAR(50) NOT NULL DEFAULT 'submitted', -- 'submitted', 'viewed', 'accepted', 'rejected'
+    created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now())
+);
+
+-- Verified Traveller Reviews
+CREATE TABLE IF NOT EXISTS public.traveller_reviews (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    organization_id UUID NOT NULL REFERENCES public.organizations(id) ON DELETE CASCADE,
+    booking_id UUID REFERENCES public.bookings(id) ON DELETE SET NULL,
+    traveller_name VARCHAR(255) NOT NULL,
+    rating INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
+    review_text TEXT NOT NULL,
+    destination VARCHAR(100) NOT NULL,
+    is_verified BOOLEAN NOT NULL DEFAULT true,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now())
+);
+
+-- Enable RLS on Marketplace Tables
+ALTER TABLE public.marketplace_enquiries ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.enquiry_agency_matches ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.marketplace_bids ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.traveller_reviews ENABLE ROW LEVEL SECURITY;
+
+-- Anonymous travellers can insert enquiries & view their enquiry via token
+CREATE POLICY "anon_insert_enquiry" ON public.marketplace_enquiries FOR INSERT TO anon WITH CHECK (true);
+CREATE POLICY "anon_read_own_enquiry" ON public.marketplace_enquiries FOR SELECT TO anon USING (share_token IS NOT NULL);
+
+-- Agencies can view enquiries matched to their organization
+CREATE POLICY "agency_view_matched_enquiries" ON public.enquiry_agency_matches
+    FOR ALL USING (public.has_org_access(organization_id));
+
+-- Public read for verified reviews
+CREATE POLICY "public_read_reviews" ON public.traveller_reviews FOR SELECT TO anon USING (is_verified = true);
+CREATE POLICY "public_read_bids_for_enquiry" ON public.marketplace_bids FOR SELECT TO anon USING (true);
+

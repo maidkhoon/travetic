@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
+  Compass,
   Users,
   UserCheck,
   Sparkles,
@@ -22,9 +23,10 @@ import { cn } from '@/lib/utils';
 
 const navItems = [
   { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-  { label: 'CRM & Leads', href: '/crm', icon: Users, badge: '5 New' },
+  { label: 'Marketplace Leads', href: '/crm', icon: Compass, badge: '3 New', highlight: true },
+  { label: 'CRM & Pipeline', href: '/crm', icon: Users },
   { label: 'Customers', href: '/customers', icon: UserCheck },
-  { label: 'AI Travel Planner', href: '/itineraries', icon: Sparkles, highlight: true },
+  { label: 'AI Travel Planner', href: '/itineraries', icon: Sparkles },
   { label: 'Tour Packages', href: '/packages', icon: Package },
   { label: 'Costing Engine', href: '/costing', icon: Calculator },
   { label: 'Quotations', href: '/quotations', icon: FileCheck2 },

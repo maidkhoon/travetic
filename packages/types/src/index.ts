@@ -204,6 +204,53 @@ export interface Payment {
   created_at: string;
 }
 
+export interface MarketplaceEnquiry {
+  id: string;
+  traveller_name: string;
+  traveller_phone: string;
+  traveller_email?: string | null;
+  destination: string;
+  starting_point: string;
+  start_date?: string | null;
+  duration_days: number;
+  adults_count: number;
+  children_count: number;
+  budget: string | number;
+  transport_preference: string;
+  accommodation_tier: string;
+  special_notes?: string | null;
+  share_token: string;
+  status: 'open' | 'matched' | 'quotes_received' | 'booked' | 'expired';
+  created_at: string;
+}
+
+export interface MarketplaceBid {
+  id: string;
+  enquiry_id: string;
+  organization_id: string;
+  agency_name: string;
+  agency_logo?: string;
+  headline: string;
+  total_price: string | number;
+  inclusions_summary: string;
+  exclusions_summary?: string;
+  hotel_names: string;
+  vehicle_model: string;
+  status: 'submitted' | 'viewed' | 'accepted' | 'rejected';
+  created_at: string;
+}
+
+export interface TravellerReview {
+  id: string;
+  organization_id: string;
+  traveller_name: string;
+  rating: number;
+  review_text: string;
+  destination: string;
+  is_verified: boolean;
+  created_at: string;
+}
+
 export interface ApiResponse<T = any> {
   success: boolean;
   data?: T;

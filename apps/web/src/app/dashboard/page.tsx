@@ -154,30 +154,46 @@ export default function DashboardPage() {
             ))}
           </div>
 
-          {/* Recent Enquiries List */}
+          {/* Live Inbound Marketplace Leads */}
           <div className="mt-6 border-t border-slate-800 pt-4">
-            <div className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-3">Recent High-Value Enquiries</div>
+            <div className="flex items-center justify-between mb-3">
+              <div className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+                <span>Live Marketplace Enquiries (Inbound from Travetic Explore)</span>
+              </div>
+              <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                AI Matched for Your Agency
+              </span>
+            </div>
+
             <div className="space-y-2.5">
               {[
-                { name: 'Dr. Sameer Kapoor', destination: 'Manali & Atal Tunnel (5 Days)', pax: '4 Adults', budget: '₹75,000', stage: 'Quoted' },
-                { name: 'Pooja Aggarwal', destination: 'Shimla - Karsog - Mandi (4 Days)', pax: '2 Adults', budget: '₹38,000', stage: 'Contacted' },
-                { name: 'Rohan Mehra', destination: 'Spiti 4x4 Expedition (7 Days)', pax: '6 Adults', budget: '₹1,60,000', stage: 'Qualified' },
-              ].map((enquiry) => (
-                <div key={enquiry.name} className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between">
+                { name: 'Rajesh Sharma', dest: 'Manali & Solang Valley (4D)', pax: '2 Adults', budget: '₹45,000', pref: 'Innova + 3-Star Deluxe', time: '10 mins ago' },
+                { name: 'Meenakshi Sundaram', dest: 'Spiti Complete 4x4 Circuit (7D)', pax: '4 Adults', budget: '₹1,20,000', pref: '4x4 Thar + Homestays', time: '35 mins ago' },
+                { name: 'Pankaj Verma', dest: 'Karsog Valley Apple Orchard (3D)', pax: '2 Adults', budget: '₹28,000', pref: 'Sedan + Wooden Cottage', time: '1 hour ago' },
+              ].map((item) => (
+                <div key={item.name} className="p-3.5 rounded-xl bg-slate-950 border border-emerald-500/30 hover:border-emerald-500/60 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
                   <div>
-                    <div className="text-xs font-bold text-white">{enquiry.name}</div>
-                    <div className="text-[11px] text-slate-400 flex items-center gap-2 mt-0.5">
-                      <MapPin className="w-3 h-3 text-emerald-400" />
-                      <span>{enquiry.destination}</span>
-                      <span>•</span>
-                      <span>{enquiry.pax}</span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-bold text-white">{item.name}</span>
+                      <span className="text-[10px] text-slate-500">• {item.time}</span>
+                    </div>
+                    <div className="text-[11px] text-emerald-400 font-semibold mt-0.5">{item.dest}</div>
+                    <div className="text-[10px] text-slate-400 mt-0.5">
+                      {item.pax} • Pref: {item.pref}
                     </div>
                   </div>
-                  <div className="text-right">
-                    <div className="text-xs font-bold text-emerald-400">{enquiry.budget}</div>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">
-                      {enquiry.stage}
-                    </span>
+                  <div className="flex items-center gap-3 self-end sm:self-auto">
+                    <div className="text-right">
+                      <div className="text-[10px] uppercase font-bold text-slate-500">Budget</div>
+                      <div className="text-xs font-bold text-white font-mono">{item.budget}</div>
+                    </div>
+                    <Link
+                      href={`/costing?customer=${encodeURIComponent(item.name)}&destination=${encodeURIComponent(item.dest)}`}
+                      className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold transition shadow-sm shadow-emerald-500/20"
+                    >
+                      Submit Quote
+                    </Link>
                   </div>
                 </div>
               ))}

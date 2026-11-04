@@ -1,147 +1,123 @@
-# TRAVETIC — Product Requirements Document & Technical Blueprint
-**Version:** 1.0  
-**Date:** 4 November 2026  
+# TRAVETIC — Product Requirements Document (PRD v2.0)
+## Two-Sided AI-Powered Travel Marketplace & Operating System
+
 **Domain:** travetic.com  
-**Category:** Travel Technology / B2B SaaS  
-**Product:** AI-Powered Travel Business Operating System  
-**Initial Market:** Himachal Pradesh, India  
-**Launch Strategy:** Public Self-Service Launch
+**Version:** 2.0 (Strategic Realignment: B2B2C Marketplace)  
+**Date:** November 2026  
+**Product Category:** AI-Powered Travel Marketplace & Agency Operating System  
+**Tagline:** *Discover. Connect. Travel.*  
+**Initial Market:** Himachal Pradesh, India (Shimla, Manali, Karsog, Spiti, Dharamshala, Kullu)  
+**Expansion:** Pan-India (Phase 2) ➔ Global (Phase 3)
 
 ---
 
-## 1. Executive Summary
+## 1. Executive Summary & Strategic Shift
 
-Travetic is a multi-tenant, AI-powered SaaS platform designed for travel agencies and tour operators. It centralizes customer management, travel enquiries, AI itinerary generation, tour package costing, quotations, bookings, supplier management and payment tracking.
+Travetic is transitioning from a standalone agency SaaS into an **All-in-One Two-Sided Travel Platform**.
 
-The platform aims to replace fragmented workflows involving spreadsheets, messaging applications and manual documentation.
+### The Core Problem:
+- **For Travellers**: Discovering authentic, customized mountain trips is chaotic. OTAs (MakeMyTrip, Goibibo) offer cookie-cutter packages with hidden middleman fees, while finding genuine local operators on Instagram/Google is risky and unverified.
+- **For Local Travel Agencies**: Customer acquisition cost (CAC) is soaring. Agencies struggle with low-intent leads, expensive Facebook/Google ads, and price wars, while wasting hours manually creating custom itineraries in WhatsApp and Word.
 
-### Product Vision
-Become the preferred AI-powered operating system for independent travel agencies, starting in Himachal Pradesh and expanding across India.
+### The Solution:
+Travetic bridges demand and supply by combining a **B2C Discovery Marketplace** with a **B2B Agency Operating System**, powered by a **Central AI Intelligence Engine**:
+1. **Traveller submits trip requirements** or explores curated Himachal circuits.
+2. **AI plans the trip & matches up to 3 verified local agencies** based on destination specialization, fleet capability, ratings, and budget fit.
+3. **Agencies submit customized, transparent quotations** using Travetic's decimal-safe costing engine.
+4. **Traveller compares offers, chooses the best agency, and books with confidence.**
+
+---
+
+## 2. Product Vision, Mission & Strategic Principles
+
+### Vision
+To build an intelligent global travel ecosystem where travellers discover verified, authentic mountain and leisure experiences, and local travel businesses acquire genuine customers effortlessly.
 
 ### Mission
-Help travel agencies spend less time managing repetitive operations and more time serving customers and growing their business.
+Simplify travel discovery, itinerary planning, agency comparison, and booking through AI, verified local partnerships, and decimal-safe operational tooling.
 
-### Value Proposition
-- Generate customized itineraries using AI.
-- Prepare professional quotations quickly.
-- Manage customers and enquiries centrally.
-- Track bookings and payments.
-- Calculate tour package costs and margins.
-- Operate an entire travel business from one dashboard.
+### The Core Strategic Principle
+> **"Agencies se subscription lene se pehle, Travetic ko unhe genuine, high-intent customers provide karke business value prove karni hogi."**
+> If an agency pays ₹2,000/month, the platform must demonstrably deliver multiple times that value in confirmed bookings and qualified customer leads.
 
 ---
 
-## 2. Target Users
+## 3. The 3 Interconnected Pillars
 
-### Primary Users
-1. Small travel agency owners.
-2. Independent tour operators.
-3. Destination management companies (DMCs).
-4. Local travel planners.
+```text
+                                TRAVETIC.COM
+                                     │
+           ┌─────────────────────────┼─────────────────────────┐
+           ▼                         ▼                         ▼
+   TRAVETIC EXPLORE         TRAVETIC INTELLIGENCE       TRAVETIC PARTNER
+   (B2C Marketplace)             (AI Engine)          (B2B Agency OS)
+   ─────────────────        ─────────────────────     ────────────────
+   • Destination Guides     • Trip Planning AI        • Qualified Lead Feed
+   • Curated Packages       • Agency Matching Alg.    • Proposal & Bidding
+   • Public Enquiry Builder • Lead Intent Scoring     • CRM & Costing Engine
+   • Agency Directory       • Quotation Assistant     • Booking & Payments
+   • Quote Comparison Hub   • Mountain Transit Rules  • Verified Badge & Trust
+```
 
-### Secondary Users
-1. Sales executives.
-2. Operations executives.
-3. Accountants.
-4. Agency administrators.
+### Pillar 1: Travetic Explore (B2C Marketplace)
+- **Destination & Circuit Discovery**: Deep guides for Himachal circuits (Manali, Solang, Atal Tunnel, Spiti Valley, Karsog Valley, Shimla-Kufri, Dharamshala, Jibhi).
+- **Public Trip Planning & Enquiry Engine**: Travellers specify starting point, destination, dates, traveler count, transport preference, and budget.
+- **Agency Directory**: Public profiles of verified local agencies, customer reviews, photo portfolios, and certifications.
+- **Quote Comparison Portal (`/my-trip/[enquiryId]`)**: Travellers review and compare up to 3 competing agency proposals side-by-side.
 
-### Geographic Rollout
-- **Phase 1**: Karsog, Mandi, Shimla, Kullu, Manali.
-- **Phase 2**: Dharamshala, Dalhousie, Spiti and other Himachal destinations.
-- **Phase 3**: Pan-India.
-- **Phase 4**: International markets.
+### Pillar 2: Travetic Intelligence (AI Engine)
+- **Natural Language Trip Planner**: Parses unstructured requests into day-by-day itineraries.
+- **Himachal Mountain Rules Engine**: Automatically factors in ghat transit speeds (25–35 km/h), Rohtang Pass Tuesday closures, high-altitude acclimatization, and seasonal weather alerts.
+- **Intelligent Agency Matchmaker**: Routes enquiries to the most relevant verified partners (e.g., 4x4 Spiti expeditions route to Spiti specialists, luxury honeymooners route to vetted resort partners).
+- **AI Lead Qualification**: Screens out spam, fake numbers, and unrealistic budgets before distributing leads to agencies.
+
+### Pillar 3: Travetic Partner (B2B Agency Platform)
+- **Marketplace Leads Inbox**: Real-time feed of qualified traveller enquiries matching agency capabilities.
+- **Quick Bidding & Quotation Builder**: Create and submit transparent, decimal-safe quotes in minutes.
+- **Agency Operating System**: Built-in CRM, pipeline tracking (*New ➔ Contacted ➔ Quoted ➔ Won*), booking management, supplier rate card database, and advance payment tracking.
+- **Reputation Management**: Collect verified traveller reviews to climb marketplace search rankings.
 
 ---
 
-## 3. Core Problems & Solutions
+## 4. End-to-End Customer & Agency Journey
 
-| Problem | Travetic Solution |
-|---|---|
-| Manual customer records | Centralized CRM |
-| Repetitive itinerary creation | AI itinerary generator |
-| Manual quotation preparation | Automated proposal builder |
-| Scattered supplier pricing | Supplier database |
-| Booking tracking difficulties | Booking management |
-| Payment confusion | Financial tracking |
-| Missed customer follow-ups | Reminders and automation |
-| Lack of business insights | Analytics dashboard |
+```mermaid
+sequenceDiagram
+    autonumber
+    actor T as Traveller (Demand)
+    participant M as Travetic Explore
+    participant AI as Travetic Intelligence
+    participant A as Local Travel Agencies (Supply)
+    participant B as Booking & Finance Engine
+
+    T->>M: Explores destinations / submits trip enquiry
+    M->>AI: Validates request & scores purchase intent
+    AI->>AI: Matches up to 3 relevant verified agencies
+    AI->>A: Distributes qualified lead to matched agencies
+    A->>A: Customizes itinerary & calculates costing + margin
+    A->>M: Submits competitive proposal & quote
+    M->>T: Notifies traveller to compare offers on /my-trip
+    T->>M: Reviews itineraries, inclusions & accepts best offer
+    M->>B: Converts approved quote to Booking with Reference
+    T->>B: Pays advance via secure UPI / Bank transfer
+    B->>A: Disburses booking manifest & alerts suppliers
+```
 
 ---
 
-## 4. Product Modules
+## 5. Revenue & Monetization Model
 
-### Module 1: Authentication & Agency Management
-- Public registration.
-- Email verification.
-- Login and logout.
-- Password recovery.
-- Agency profile.
-- Agency logo and branding.
-- Team invitations.
-- Role-based permissions.
-- Subscription management.
+| Stream | Description | Pricing Model |
+|---|---|---|
+| **Qualified Lead Credits** | Agencies use credits to unlock customer contact details and submit quotes. | ₹150 – ₹350 per verified high-intent lead |
+| **Partner Subscriptions** | Monthly SaaS tier including monthly lead credits, CRM, AI planner, and badge. | Starter (₹999/mo), Growth (₹2,499/mo), Pro (₹4,999/mo) |
+| **Featured Marketplace Placement** | Sponsored placement on top destination pages (e.g. "Top Rated Manali Operator"). | Flat monthly placement fee |
+| **Booking Commission (Phase 6+)** | Success fee on completed bookings once integrated payment gateway is active. | 3% – 5% commission on booking volume |
 
-### Module 2: CRM & Lead Management
-- Create and update customer profiles.
-- Store contact information.
-- Create travel enquiries.
-- Record destination preferences.
-- Store travel dates and budgets.
-- Lead stages: `New`, `Contacted`, `Qualified`, `Quoted`, `Won`, `Lost`.
-- Follow-up reminders.
-- Lead source tracking.
-- Customer activity timeline.
+---
 
-### Module 3: AI Travel Planner
-**Inputs:** Starting location, destination, dates, duration (days), adults/children, budget, transport preferences, accommodation preferences, interests, special requirements.  
-**Outputs:** Day-wise itinerary, suggested destinations, activities, travel sequence, approximate duration, accommodation categories, estimated expenses, alternative itineraries.  
-- AI output must be editable and saved with version history.
-- Distinguishes clearly between AI suggestions, agency-verified data, and confirmed supplier availability.
+## 6. Two-Sided Marketplace Rollout: Phase 1 Himachal Strategy
 
-### Module 4: Tour Package Management
-- Create and edit packages.
-- Package categories, destination associations, duration.
-- Included/excluded services.
-- Hotel and transport options.
-- Package templates (internal and public descriptions).
-
-### Module 5: Costing Engine
-- Components: Accommodation, Transportation, Meals, Activities, Guide charges, Other expenses, Discounts, Taxes.
-- Formulas:
-  - $\text{Total Cost} = \sum \text{Cost Components}$
-  - $\text{Selling Price} = \text{Total Cost} + \text{Markup}$
-  - $\text{Profit} = \text{Selling Price} - \text{Total Cost}$
-  - $\text{Margin Percentage} = (\text{Profit} / \text{Selling Price}) \times 100$
-- **Decimal Safety:** All monetary calculations must use arbitrary-precision decimal-safe arithmetic (not binary floating-point).
-- Tax engine configurable for Indian GST (e.g. 5% tour operator GST or split CGST/SGST/IGST).
-
-### Module 6: Quotation & Proposal Builder
-- Select customer, itinerary, package, add pricing, apply discounts, terms & conditions.
-- Generate downloadable PDF and create shareable proposal links.
-- Quotation versions must preserve historical snapshots.
-- Requires explicit agency action to approve/convert into a booking.
-
-### Module 7: Booking Management
-- Statuses: `Draft`, `Pending`, `Confirmed`, `In Progress`, `Completed`, `Cancelled`.
-- Booking reference code, customer details, traveller manifest, travel dates, linked itinerary, linked quotation, supplier allocations, cancellation notes.
-
-### Module 8: Finance & Payments
-- Customer payment records (advance, remaining balance).
-- Supplier payment records and payouts.
-- Invoice generation and refund records.
-- Outstanding balance reports and package profitability.
-- *Note:* v1.0 tracks payments; does not hold custody of funds.
-
-### Module 9: Supplier Management
-- Vendors: Hotels, Homestays, Taxi operators, Activity providers, Local guides, Restaurants.
-- Rates: Agency-negotiated prices, location, verified status, availability notes.
-
-### Module 10: AI Business Assistant
-- Natural language queries for leads, bookings, pending payments, itinerary generation, summaries.
-- Consequential financial or booking operations require explicit confirmation.
-
-### Module 11: Analytics
-- Enquiries, conversion rate, bookings, revenue, outstanding payments, gross margin, top destinations, monthly run-rate.
-
-### Module 12: Platform Super Admin
-- Agency lifecycle, user memberships, plan limits, AI token usage, system health, audit logs.
+- **Supply First (Agencies)**: Onboard 15–25 top-rated, verified local agencies in Manali, Shimla, Mandi, and Dharamshala. Provide free early-access lead credits.
+- **Demand Follows (Travellers)**: Capture high-intent organic traffic via destination SEO pages, Himachal route guides, Instagram creators, and direct Google search.
+- **Quality Over Quantity**: Focus on speed-to-quote (<3 hours) and traveller satisfaction ratings rather than thousands of inactive listings.

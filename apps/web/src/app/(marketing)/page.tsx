@@ -37,18 +37,21 @@ export default function MarketingHomePage() {
             </div>
           </div>
 
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-            <Link href="#features" className="hover:text-emerald-400 transition-colors">
-              Features
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+            <Link href="/explore" className="hover:text-emerald-400 transition-colors">
+              Explore Marketplace
             </Link>
-            <Link href="#himachal" className="hover:text-emerald-400 transition-colors">
-              Himachal Circuits
+            <Link href="/plan" className="hover:text-emerald-400 transition-colors">
+              Plan Trip (AI)
             </Link>
-            <Link href="#pricing" className="hover:text-emerald-400 transition-colors">
+            <Link href="/agencies" className="hover:text-emerald-400 transition-colors">
+              Verified Agencies
+            </Link>
+            <Link href="/partners" className="text-sky-400 hover:text-sky-300 transition-colors">
+              For Agencies
+            </Link>
+            <Link href="/pricing" className="hover:text-emerald-400 transition-colors">
               Pricing (₹)
-            </Link>
-            <Link href="/dashboard" className="hover:text-emerald-400 transition-colors">
-              App Preview
             </Link>
           </nav>
 
