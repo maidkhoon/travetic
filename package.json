@@ -1,0 +1,19 @@
+{
+  "name": "travetic-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-Powered Travel Business Operating System for Independent Travel Agencies",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter \"./packages/*\" build && pnpm --filter web build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "clean": "pnpm -r exec rimraf .next dist .turbo node_modules"
+  },
+  "packageManager": "pnpm@11.1.3",
+  "devDependencies": {
+    "prettier": "^3.5.0",
+    "typescript": "^5.7.3"
+  }
+}
