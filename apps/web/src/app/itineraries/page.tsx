@@ -83,12 +83,42 @@ function ItinerariesContent() {
     },
   ]);
 
-  const handleGenerateAI = () => {
+  const handleGenerateAI = async () => {
     setIsGenerating(true);
-    setTimeout(() => {
+    try {
+      const res = await fetch('/api/ai/itinerary/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          destination,
+          startingLocation: startingPoint,
+          durationDays,
+          adultsCount: adults,
+          childrenCount: children,
+          transportPreference: 'Private Sedan',
+          accommodationPreference: '3-Star Deluxe',
+          travelInterests: interests,
+        }),
+      });
+      const result = await res.json();
+      if (result.success && result.data?.days) {
+        setItineraryDays(
+          result.data.days.map((d: any) => ({
+            day_number: d.day_number,
+            title: d.title,
+            travel_time: `${d.estimated_travel_time_hours || 4.5} Hours transit`,
+            description: d.description,
+            activities: d.activities || [],
+            stay: d.accommodation_notes || accommodation,
+          }))
+        );
+        setActiveVersion((v) => v + 1);
+      }
+    } catch (err) {
+      console.error('Error generating itinerary:', err);
+    } finally {
       setIsGenerating(false);
-      setActiveVersion(activeVersion + 1);
-    }, 1200);
+    }
   };
 
   const handleProceedToCosting = () => {
