@@ -16,111 +16,73 @@ import {
   Layers,
   PhoneCall,
 } from 'lucide-react';
+import { CustomerNavbar } from '@/components/layout/CustomerNavbar';
+import { CustomerFooter } from '@/components/layout/CustomerFooter';
 
 export default function MarketingHomePage() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-emerald-500 selection:text-white">
-      {/* Navigation Header */}
-      <header className="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-sky-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-              <Mountain className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <span className="text-2xl font-black tracking-tight bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400 bg-clip-text text-transparent">
-                TRAVETIC
-              </span>
-              <span className="hidden sm:inline-block ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                v1.0 OS
-              </span>
-            </div>
-          </div>
-
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-            <Link href="/explore" className="hover:text-emerald-400 transition-colors">
-              Explore Marketplace
-            </Link>
-            <Link href="/plan" className="hover:text-emerald-400 transition-colors">
-              Plan Trip (AI)
-            </Link>
-            <Link href="/agencies" className="hover:text-emerald-400 transition-colors">
-              Verified Agencies
-            </Link>
-            <Link href="/partners" className="text-sky-400 hover:text-sky-300 transition-colors">
-              For Agencies
-            </Link>
-            <Link href="/pricing" className="hover:text-emerald-400 transition-colors">
-              Pricing (₹)
-            </Link>
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <Link
-              href="/login"
-              className="text-sm font-semibold text-slate-300 hover:text-white px-4 py-2 rounded-lg hover:bg-slate-900 transition"
-            >
-              Log in
-            </Link>
-            <Link
-              href="/register"
-              className="text-sm font-bold bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white px-5 py-2.5 rounded-xl shadow-lg shadow-emerald-500/25 transition transform active:scale-95 flex items-center gap-1.5"
-            >
-              Get Started Free <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </header>
+      {/* Reusable Mobile-Optimized Customer Navbar */}
+      <CustomerNavbar badgeText="Two-Sided Platform" />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-16 pb-24 lg:pt-28 lg:pb-32">
+      <section className="relative overflow-hidden pt-12 pb-20 sm:pt-20 sm:pb-28 lg:pt-28 lg:pb-32">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(16,185,129,0.25),rgba(255,255,255,0))]" />
         
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-semibold mb-8 animate-pulse">
-            <Sparkles className="w-4 h-4 text-emerald-400" /> Built for Himachal Pradesh & Indian Independent Travel Agencies
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 text-[11px] sm:text-xs font-semibold mb-6 animate-pulse">
+            <Sparkles className="w-3.5 h-3.5 text-emerald-400" /> Built for Himachal Pradesh & Indian Independent Travel Businesses
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-tight sm:leading-none mb-6">
-            The AI-Powered Operating System for <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400 bg-clip-text text-transparent">Travel Businesses</span>
+          <h1 className="text-3xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight text-white leading-tight mb-5">
+            The AI-Powered Marketplace & OS for <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400 bg-clip-text text-transparent">Travel Ecosystems</span>
           </h1>
 
-          <p className="max-w-3xl mx-auto text-lg sm:text-xl text-slate-300 font-normal leading-relaxed mb-10">
-            Stop juggling spreadsheets, messy WhatsApp threads, and manual paper quoting. Travetic unites customer CRM, instant AI itineraries, decimal-safe costing, and advance payment tracking in one unified dashboard.
+          <p className="max-w-3xl mx-auto text-sm sm:text-lg text-slate-300 font-normal leading-relaxed mb-8">
+            Connect directly with verified local Himachal agencies, or run your entire travel business with AI itineraries, decimal-safe costing, and high-intent customer leads.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
-              href="/register"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl shadow-emerald-500/30 text-base flex items-center justify-center gap-2 transition active:scale-95"
+              href="/plan"
+              className="w-full sm:w-auto px-7 py-3.5 sm:py-4 rounded-xl font-bold bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl shadow-emerald-500/30 text-sm flex items-center justify-center gap-2 transition active:scale-95"
             >
-              Start Free Agency Trial <ArrowRight className="w-5 h-5" />
+              <Sparkles className="w-4 h-4" />
+              <span>Plan Trip (Get 3 Quotes)</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              href="/dashboard"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 text-base flex items-center justify-center gap-2 transition"
+              href="/explore"
+              className="w-full sm:w-auto px-7 py-3.5 sm:py-4 rounded-xl font-bold bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 text-sm flex items-center justify-center gap-2 transition"
             >
-              Explore Agency OS Live <Compass className="w-5 h-5 text-emerald-400" />
+              <Compass className="w-4 h-4 text-emerald-400" />
+              <span>Explore Marketplace</span>
+            </Link>
+            <Link
+              href="/partners"
+              className="w-full sm:w-auto px-6 py-3.5 sm:py-4 rounded-xl font-bold bg-sky-950/40 hover:bg-sky-900/40 border border-sky-500/30 text-sky-400 text-sm flex items-center justify-center gap-2 transition"
+            >
+              <span>For Travel Agencies</span>
             </Link>
           </div>
 
-          {/* Quick Metrics Bar */}
-          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 p-6 rounded-2xl bg-slate-900/60 border border-slate-800 text-left">
-            <div className="border-r border-slate-800 pr-4">
-              <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400">&lt; 30 Sec</div>
-              <div className="text-xs sm:text-sm text-slate-400 mt-1">AI Itinerary Generation</div>
+          {/* Quick Metrics Bar - Responsive Grid */}
+          <div className="mt-12 sm:mt-16 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 p-4 sm:p-6 rounded-2xl bg-slate-900/60 border border-slate-800 text-left">
+            <div className="border-r border-slate-800 pr-2 sm:pr-4">
+              <div className="text-xl sm:text-3xl font-extrabold text-emerald-400">&lt; 30 Sec</div>
+              <div className="text-[11px] sm:text-xs text-slate-400 mt-0.5">AI Itinerary & 3-Quote Match</div>
             </div>
-            <div className="border-r border-slate-800 pr-4">
-              <div className="text-2xl sm:text-3xl font-extrabold text-sky-400">100% Safe</div>
-              <div className="text-xs sm:text-sm text-slate-400 mt-1">Decimal-Safe Costing & GST</div>
+            <div className="sm:border-r border-slate-800 pr-2 sm:pr-4">
+              <div className="text-xl sm:text-3xl font-extrabold text-sky-400">100% Verified</div>
+              <div className="text-[11px] sm:text-xs text-slate-400 mt-0.5">Local Himachal Operators</div>
             </div>
-            <div className="border-r border-slate-800 pr-4">
-              <div className="text-2xl sm:text-3xl font-extrabold text-teal-400">Zero Leakage</div>
-              <div className="text-xs sm:text-sm text-slate-400 mt-1">PostgreSQL Tenant RLS</div>
+            <div className="border-r border-slate-800 pr-2 sm:pr-4 pt-2 sm:pt-0 border-t sm:border-t-0">
+              <div className="text-xl sm:text-3xl font-extrabold text-teal-400">0% Commission</div>
+              <div className="text-[11px] sm:text-xs text-slate-400 mt-0.5">Direct WhatsApp Transparency</div>
             </div>
-            <div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-amber-400">₹999 / mo</div>
-              <div className="text-xs sm:text-sm text-slate-400 mt-1">Affordable SaaS for Agencies</div>
+            <div className="pt-2 sm:pt-0 border-t sm:border-t-0">
+              <div className="text-xl sm:text-3xl font-extrabold text-amber-400">₹0 Joining</div>
+              <div className="text-[11px] sm:text-xs text-slate-400 mt-0.5">Free Agency Onboarding</div>
             </div>
           </div>
         </div>
@@ -353,24 +315,8 @@ export default function MarketingHomePage() {
         </div>
       </section>
 
-      {/* Call to Action Footer */}
-      <footer className="border-t border-slate-800 bg-slate-950 py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center">
-              <Mountain className="w-5 h-5 text-white" />
-            </div>
-            <span className="font-bold text-lg text-white">TRAVETIC</span>
-            <span className="text-xs text-slate-500">travetic.com © 2026. All rights reserved.</span>
-          </div>
-
-          <div className="flex items-center gap-6 text-sm text-slate-400">
-            <Link href="/login" className="hover:text-white">Agency Login</Link>
-            <Link href="/register" className="hover:text-white">Register Agency</Link>
-            <Link href="/dashboard" className="hover:text-white">Live Workspace</Link>
-          </div>
-        </div>
-      </footer>
+      {/* Shared Customer Footer with Safe-Area & Mobile Bottom Nav spacing */}
+      <CustomerFooter />
     </div>
   );
 }
