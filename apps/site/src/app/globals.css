@@ -2,4 +2,4 @@
 @tailwind components;
 @tailwind utilities;
 html { scroll-behavior: smooth; }
-body { background: #020617; color: #f8fafc; -webkit-font-smoothing: antialiased; }
+body { background: #ffffff; color: #0b2239; -webkit-font-smoothing: antialiased; }
