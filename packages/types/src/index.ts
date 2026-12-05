@@ -204,25 +204,109 @@ export interface Payment {
   created_at: string;
 }
 
+export type QualificationTier = 'HIGH' | 'MEDIUM' | 'LOW' | 'UNQUALIFIED';
+
+export interface QualificationResult {
+  score: number;
+  tier: QualificationTier;
+  reasons: string[];
+  isQualified: boolean;
+}
+
 export interface MarketplaceEnquiry {
   id: string;
+  reference_number?: string | null;
   traveller_name: string;
   traveller_phone: string;
   traveller_email?: string | null;
   destination: string;
-  starting_point: string;
+  starting_point?: string | null;
+  starting_location?: string | null;
   start_date?: string | null;
+  travel_start_date?: string | null;
+  travel_end_date?: string | null;
   duration_days: number;
   adults_count: number;
   children_count: number;
   budget: string | number;
   transport_preference: string;
   accommodation_tier: string;
+  travel_preferences?: string[] | null;
   special_notes?: string | null;
   share_token: string;
+  consent_given: boolean;
+  consent_timestamp?: string | null;
+  consent_scope?: string | null;
+  qualification_score?: number | null;
+  qualification_tier?: QualificationTier | null;
+  qualification_reasons?: string[] | null;
   status: 'open' | 'matched' | 'quotes_received' | 'booked' | 'expired';
   created_at: string;
+  updated_at?: string;
 }
+
+export interface EnquiryAgencyMatch {
+  id: string;
+  enquiry_id: string;
+  organization_id: string;
+  match_score: number;
+  status: 'assigned' | 'viewed' | 'accepted' | 'rejected' | 'quoted' | 'declined' | 'expired';
+  viewed_at?: string | null;
+  responded_at?: string | null;
+  rejection_reason?: string | null;
+  assigned_lead_id?: string | null;
+  created_at: string;
+  enquiry?: MarketplaceEnquiry;
+}
+
+export interface AgencyProfileForMatching {
+  id: string;
+  name: string;
+  slug: string;
+  status: string;
+  is_verified: boolean;
+  destinations_covered: string[];
+  service_categories: string[];
+  rating: number;
+  reviews_count: number;
+  min_budget: number;
+  max_budget: number;
+}
+
+export interface AgencyMatchResult {
+  organizationId: string;
+  agencyName: string;
+  matchScore: number;
+  reasons: string[];
+}
+
+export interface AssignedLeadDisplayItem {
+  id: string;
+  matchId: string;
+  enquiryId: string;
+  referenceNumber: string;
+  travellerName: string;
+  travellerPhone: string;
+  travellerEmail?: string | null;
+  destination: string;
+  startingLocation: string;
+  durationDays: number;
+  adultsCount: number;
+  childrenCount: number;
+  budget: number;
+  transportPreference: string;
+  accommodationTier: string;
+  specialNotes?: string | null;
+  qualificationScore: number;
+  qualificationTier: QualificationTier;
+  qualificationReasons: string[];
+  assignmentStatus: 'assigned' | 'viewed' | 'accepted' | 'rejected' | 'quoted' | 'declined' | 'expired';
+  submittedAt: string;
+  assignedAt: string;
+  viewedAt?: string | null;
+  respondedAt?: string | null;
+}
+
 
 export interface MarketplaceBid {
   id: string;

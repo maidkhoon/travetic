@@ -128,3 +128,36 @@ export const supplierSchema = z.object({
   address: z.string().optional(),
   notes: z.string().optional(),
 });
+
+// Traveller Enquiry & Lead Generation Schemas (Phase 1, Task 2)
+export const travellerEnquiryInputSchema = z.object({
+  name: z.string().min(2, 'Name must have at least 2 characters').max(100),
+  phone: z.string().min(10, 'A valid 10-digit mobile number is required').max(20),
+  email: z.string().email('Invalid email address').optional().or(z.literal('')),
+  destination: z.string().min(2, 'Destination circuit is required'),
+  startingLocation: z.string().min(2, 'Starting location is required').default('Chandigarh'),
+  travelStartDate: z.string().optional().or(z.literal('')),
+  travelEndDate: z.string().optional().or(z.literal('')),
+  durationDays: z.coerce.number().int().min(1, 'Trip duration must be at least 1 day').max(30).default(4),
+  adults: z.coerce.number().int().min(1, 'At least 1 adult traveller is required').max(50).default(2),
+  children: z.coerce.number().int().min(0).max(30).default(0),
+  budget: z.coerce.number().min(5000, 'Minimum realistic trip budget is ₹5,000').default(50000),
+  transportPreference: z.string().default('Private Sedan'),
+  accommodationPreference: z.string().default('3-Star Deluxe'),
+  travelPreferences: z.array(z.string()).default([]),
+  notes: z.string().max(1000).optional().or(z.literal('')),
+  consentGiven: z.boolean().refine((val) => val === true, {
+    message: 'You must consent to sharing your enquiry with verified travel agencies.',
+  }),
+  consentScope: z.string().default('dispatch_to_3_verified_agencies'),
+});
+
+export type TravellerEnquiryInput = z.infer<typeof travellerEnquiryInputSchema>;
+
+export const agencyLeadActionSchema = z.object({
+  action: z.enum(['mark_viewed', 'accept', 'reject']),
+  reason: z.string().optional(),
+});
+
+export type AgencyLeadAction = z.infer<typeof agencyLeadActionSchema>;
+
