@@ -1,4 +1,3 @@
-const APP = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.travetic.com';
 const CONTACT = 'mailto:hello@travetic.com';
 
 const features = [
@@ -29,7 +28,7 @@ export default function Home() {
             <a href="#how">How it works</a>
             <a href="#contact">Contact</a>
           </div>
-          <a href={APP} className="rounded-full bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy/90">Open app</a>
+          <a href={CONTACT} className="rounded-full bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy/90">Get in touch</a>
         </nav>
       </header>
 
@@ -44,8 +43,8 @@ export default function Home() {
             Plan, quote, book and get paid from one place. For independent agencies and the travelers who want a trip planned properly.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <a href={`${APP}/plan`} className={`${btn} bg-navy text-white hover:bg-navy/90`}>Plan my trip</a>
-            <a href={`${APP}/register`} className={`${btn} border border-gold text-gold hover:bg-gold/10`}>I&apos;m an agency</a>
+            <a href={`${CONTACT}?subject=Plan%20my%20trip`} className={`${btn} bg-navy text-white hover:bg-navy/90`}>Plan my trip</a>
+            <a href={`${CONTACT}?subject=Agency%20enquiry`} className={`${btn} border border-gold text-gold hover:bg-gold/10`}>I&apos;m an agency</a>
           </div>
         </section>
 
@@ -80,7 +79,7 @@ export default function Home() {
           <h2 className="font-serif text-3xl font-bold">Ready to run your agency on Travetic?</h2>
           <p className="mt-4 text-white/70">Start free, or talk to us about onboarding your team.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href={`${APP}/register`} className={`${btn} bg-gold text-white hover:bg-gold/90`}>Get started</a>
+            <a href={`${CONTACT}?subject=Get%20started`} className={`${btn} bg-gold text-white hover:bg-gold/90`}>Get started</a>
             <a href={CONTACT} className={`${btn} border border-white/30 hover:bg-white/10`}>Email us</a>
           </div>
         </section>
