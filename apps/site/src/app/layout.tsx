@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Travetic — AI-powered operating system for travel businesses',
   description:
     'Plan trips with AI, quote in minutes, and run bookings, CRM and payments in one place. Built for independent travel agencies, starting with Himachal Pradesh.',
-  icons: { icon: '/logo.webp' },
+  icons: { icon: '/icon.webp' },
   openGraph: { images: ['/logo.webp'], title: 'Travetic', description: 'The AI operating system for travel businesses.', url: 'https://travetic.com', type: 'website' },
 };
 

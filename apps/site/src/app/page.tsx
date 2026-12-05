@@ -23,7 +23,7 @@ export default function Home() {
     <>
       <header className="sticky top-0 z-10 border-b border-navy/10 bg-white/90 backdrop-blur">
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
-          <a href="#"><img src="/logo.webp" alt="Travetic" className="h-12 w-auto" /></a>
+          <a href="#" className="flex items-center gap-2"><img src="/icon.webp" alt="" className="h-10 w-10" /><span className="font-serif text-2xl font-bold">Travetic</span></a>
           <div className="hidden gap-6 text-sm text-navy/70 sm:flex">
             <a href="#features">Features</a>
             <a href="#how">How it works</a>

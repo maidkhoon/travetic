@@ -6,9 +6,9 @@
   "scripts": {
     "dev": "pnpm --filter site dev",
     "build": "pnpm --filter \"./packages/*\" build && pnpm --filter site build",
-    "lint": "pnpm -r lint",
+    "lint": "pnpm -r --if-present lint",
     "typecheck": "pnpm -r typecheck",
-    "test": "pnpm -r test",
+    "test": "pnpm -r --if-present test",
     "clean": "pnpm -r exec rimraf .next dist .turbo node_modules"
   },
   "packageManager": "pnpm@11.1.3",
