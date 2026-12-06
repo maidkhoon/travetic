@@ -40,3 +40,8 @@ cypress/videos/
 cypress/screenshots/
 .playwright/
 test-results/
+
+# OpenNext / Wrangler
+.open-next/
+.wrangler/
+.dev.vars
