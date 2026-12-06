@@ -1,4 +1,4 @@
-import { EMAIL, PHONE, WHATSAPP } from '@/lib/site';
+import { APP, EMAIL, PHONE, WHATSAPP } from '@/lib/site';
 
 const links = [
   ['/#features', 'Features'],
@@ -18,7 +18,7 @@ export function Header() {
         <div className="hidden gap-6 text-sm text-navy/70 md:flex">
           {links.map(([h, l]) => <a key={h} href={h} className="hover:text-navy">{l}</a>)}
         </div>
-        <a href="/contact" className="rounded-full bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy/90">Get in touch</a>
+        <div className="flex items-center gap-3"><a href={`${APP}/auth/sign-in`} className="hidden text-sm font-medium text-navy/80 hover:text-navy sm:inline">Sign in</a><a href={`${APP}/auth/sign-up`} className="rounded-full bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy/90">Get started</a></div>
       </nav>
       <div className="flex justify-center gap-5 border-t border-navy/5 py-2 text-xs text-navy/70 md:hidden">
         {links.map(([h, l]) => <a key={h} href={h}>{l}</a>)}

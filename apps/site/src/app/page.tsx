@@ -13,6 +13,8 @@ const steps = [
   ['Book with confidence', 'One quote, one payment trail, one team.'],
 ];
 
+import { APP } from '@/lib/site';
+
 const btn = 'rounded-full px-6 py-3 font-semibold';
 
 export default function Home() {
@@ -28,8 +30,8 @@ export default function Home() {
           Plan, quote, book and get paid from one place. For independent agencies and the travelers who want a trip planned properly.
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <a href="/contact?for=traveler" className={`${btn} bg-navy text-white hover:bg-navy/90`}>Plan my trip</a>
-          <a href="/contact?for=agency" className={`${btn} border border-gold text-gold hover:bg-gold/10`}>I&apos;m an agency</a>
+          <a href={`${APP}/auth/sign-up`} className={`${btn} bg-navy text-white hover:bg-navy/90`}>Plan my trip</a>
+          <a href={`${APP}/auth/sign-up`} className={`${btn} border border-gold text-gold hover:bg-gold/10`}>I&apos;m an agency</a>
         </div>
       </section>
 
@@ -64,7 +66,7 @@ export default function Home() {
         <h2 className="font-serif text-3xl font-bold">Ready to run your agency on Travetic?</h2>
         <p className="mt-4 text-white/70">Join early access, or talk to us about onboarding your team.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <a href="/contact?for=agency" className={`${btn} bg-gold text-white hover:bg-gold/90`}>Get early access</a>
+          <a href={`${APP}/auth/sign-up`} className={`${btn} bg-gold text-white hover:bg-gold/90`}>Create your free account</a>
           <a href="/pricing" className={`${btn} border border-white/30 hover:bg-white/10`}>See pricing</a>
         </div>
       </section>
