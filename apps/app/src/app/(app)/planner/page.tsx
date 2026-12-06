@@ -1,6 +1,7 @@
 import { sql } from '@/lib/db';
 import { requireUser } from '@/lib/session';
-import { btn, card, input } from '@/lib/ui';
+import { card, input } from '@/lib/ui';
+import SubmitButton from '@/components/SubmitButton';
 import { createPlan } from './actions';
 
 export const metadata = { title: 'AI Planner' };
@@ -28,7 +29,7 @@ export default async function Planner({ searchParams }: { searchParams: Promise<
           <label className="text-sm font-medium sm:col-span-2">Interests (comma separated)<input name="interests" defaultValue="Scenic Views, Sightseeing" className={input} /></label>
           <label className="text-sm font-medium sm:col-span-2">Special requirements<input name="specialRequirements" className={input} /></label>
         </div>
-        <button className={btn}>Generate itinerary</button>
+        <SubmitButton pending="Generating… this can take up to a minute">Generate itinerary</SubmitButton>
       </form>
 
       <section>

@@ -29,7 +29,7 @@ Use realistic mountain road speeds (25-35 km/h) and buffer time for passes.
 Return ONLY raw JSON: {"title":string,"destination":string,"duration_days":number,"overview":string,"best_season":string,"recommended_vehicle":string,"estimated_cost_range":{"min":number,"max":number,"currency":"INR"},"days":[{"day_number":number,"title":string,"description":string,"activities":string[],"accommodation_notes":string,"transport_notes":string,"estimated_travel_time_hours":number}],"important_travel_tips":string[]}`;
   const res = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
     method: 'POST',
-    signal: AbortSignal.timeout(60_000),
+    signal: AbortSignal.timeout(45_000),
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       model,
@@ -37,7 +37,7 @@ Return ONLY raw JSON: {"title":string,"destination":string,"duration_days":numbe
         { role: 'system', content: 'You are a travel planning API. Output ONLY valid raw JSON, no markdown.' },
         { role: 'user', content: prompt },
       ],
-      max_tokens: 4096,
+      max_tokens: 3500,
       temperature: 0.3,
     }),
   });
