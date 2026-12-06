@@ -29,7 +29,7 @@ export default async function Planner({ searchParams }: { searchParams: Promise<
           <label className="text-sm font-medium sm:col-span-2">Interests (comma separated)<input name="interests" defaultValue="Scenic Views, Sightseeing" className={input} /></label>
           <label className="text-sm font-medium sm:col-span-2">Special requirements<input name="specialRequirements" className={input} /></label>
         </div>
-        <SubmitButton pending="Generating… this can take up to a minute">Generate itinerary</SubmitButton>
+        <SubmitButton pending="Generating… this can take up to 2 minutes">Generate itinerary</SubmitButton>
       </form>
 
       <section>
