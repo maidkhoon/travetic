@@ -20,9 +20,9 @@ export async function createPlan(formData: FormData) {
   });
   if (!parsed.success) redirect('/planner?error=1');
 
-  const { plan, source } = await generatePlan(parsed.data);
+  const { plan, source, reason } = await generatePlan(parsed.data);
   const agency = await getAgency(user.id);
   const [row] = await sql`insert into itineraries (owner_id, org_id, title, destination, days, content, source)
-    values (${user.id}, ${agency?.id ?? null}, ${plan.title}, ${plan.destination}, ${plan.duration_days}, ${JSON.stringify(plan)}::jsonb, ${source}) returning id`;
+    values (${user.id}, ${agency?.id ?? null}, ${plan.title}, ${plan.destination}, ${plan.duration_days}, ${JSON.stringify(reason ? { ...plan, _fallback_reason: reason } : plan)}::jsonb, ${source}) returning id`;
   redirect(`/planner/${row.id}`);
 }

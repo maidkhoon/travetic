@@ -5,20 +5,21 @@ export type PlanInput = z.infer<typeof aiItineraryInputSchema>;
 export type Plan = z.infer<typeof structuredItineraryOutputSchema>;
 
 /** Live NVIDIA generation when a key is set; otherwise (or on any failure) the deterministic Himachal fallback. */
-export async function generatePlan(input: PlanInput): Promise<{ plan: Plan; source: 'ai' | 'fallback' }> {
+export async function generatePlan(input: PlanInput): Promise<{ plan: Plan; source: 'ai' | 'fallback'; reason?: string }> {
   const key = process.env.NVIDIA_API_KEY;
+  let reason = 'NVIDIA_API_KEY is not set';
   if (key) {
     try {
-      const plan = await callNvidia(input, key);
-      if (plan) return { plan, source: 'ai' };
+      return { plan: await callNvidia(input, key), source: 'ai' };
     } catch (e) {
-      console.warn('AI generation failed, using fallback:', (e as Error).message);
+      reason = (e as Error).message.slice(0, 300);
+      console.warn('AI generation failed, using fallback:', reason);
     }
   }
-  return { plan: fallback(input), source: 'fallback' };
+  return { plan: fallback(input), source: 'fallback', reason };
 }
 
-async function callNvidia(i: PlanInput, key: string): Promise<Plan | null> {
+async function callNvidia(i: PlanInput, key: string): Promise<Plan> {
   const model = process.env.NVIDIA_MODEL || 'minimaxai/minimax-m3.1-flash';
   const prompt = `You are an expert travel planner for Himachal Pradesh, India.
 Generate a realistic ${i.durationDays}-day itinerary for ${i.destination}, starting from ${i.startingLocation}.
@@ -40,11 +41,16 @@ Return ONLY raw JSON: {"title":string,"destination":string,"duration_days":numbe
       temperature: 0.3,
     }),
   });
-  if (!res.ok) return null;
+  if (!res.ok) throw new Error(`NVIDIA HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const raw: string | undefined = (await res.json()).choices?.[0]?.message?.content;
-  if (!raw) return null;
-  const parsed = structuredItineraryOutputSchema.safeParse(JSON.parse(raw.replace(/^```(?:json)?\s*|\s*```$/gi, '').trim()));
-  return parsed.success ? parsed.data : null;
+  if (!raw) throw new Error('NVIDIA returned no content');
+  const text = raw.replace(/<think>[\s\S]*?<\/think>/gi, '');
+  const start = text.indexOf('{');
+  const end = text.lastIndexOf('}');
+  if (start < 0 || end < start) throw new Error('No JSON in response: ' + text.slice(0, 120));
+  const parsed = structuredItineraryOutputSchema.safeParse(JSON.parse(text.slice(start, end + 1)));
+  if (!parsed.success) throw new Error('Schema mismatch: ' + JSON.stringify(parsed.error.issues[0]).slice(0, 200));
+  return parsed.data;
 }
 
 function fallback(i: PlanInput): Plan {

@@ -10,7 +10,7 @@ export default async function ItineraryPage({ params }: { params: Promise<{ id: 
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const [row] = await sql`select content, source from itineraries where id = ${id} and owner_id = ${user.id}`;
   if (!row) notFound();
-  const p = row.content as Plan;
+  const p = row.content as Plan & { _fallback_reason?: string };
 
   return (
     <div className="space-y-6">
@@ -18,6 +18,7 @@ export default async function ItineraryPage({ params }: { params: Promise<{ id: 
       <div className={card}>
         <h1 className="font-serif text-3xl font-bold">{p.title}</h1>
         <p className="mt-1 text-xs uppercase tracking-wider text-gold">{row.source === 'ai' ? 'AI generated' : 'Himachal knowledge base'}</p>
+        {p._fallback_reason && <p className="mt-2 text-xs text-red-600">AI unavailable: {p._fallback_reason}</p>}
         <p className="mt-4 text-navy/80">{p.overview}</p>
         <p className="mt-3 text-sm text-navy/70">Best season: {p.best_season} · Vehicle: {p.recommended_vehicle} · Estimated cost: {inr(p.estimated_cost_range.min)} – {inr(p.estimated_cost_range.max)}</p>
       </div>
